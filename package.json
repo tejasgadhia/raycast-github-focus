@@ -450,18 +450,26 @@
     "@raycast/api": "^1.104.11"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.1",
     "@raycast/eslint-config": "^1.0.11",
     "@types/node": "^24.3.1",
     "@types/react": "^19.1.10",
     "eslint": "^9.34.0",
+    "globals": "^17.4.0",
     "prettier": "^3.6.2",
     "react": "^19.1.1",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.58.0"
   },
   "scripts": {
     "build": "npx ray build -e dist",
     "dev": "npx ray develop",
-    "fix-lint": "npx ray lint --fix",
-    "lint": "npx ray lint"
+    "fix-lint": "npm run fix-lint:code && npm run fix-lint:format",
+    "fix-lint:code": "eslint src --fix",
+    "fix-lint:format": "prettier --write README.md ONBOARDING.md package.json src",
+    "lint": "npm run lint:code && npm run lint:format",
+    "lint:code": "eslint src",
+    "lint:format": "prettier --check README.md ONBOARDING.md package.json src",
+    "lint:raycast": "npx ray lint"
   }
 }

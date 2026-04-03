@@ -24,6 +24,7 @@ See [ONBOARDING.md](./ONBOARDING.md) for first-run setup.
 ```bash
 npm install
 npm run build
+npm run lint
 npm run dev
 ```
 
@@ -31,4 +32,5 @@ npm run dev
 
 - This is currently set up for local Raycast use, not store publishing.
 - `npm run build` passes locally.
-- `npm run lint` is still blocked by Raycast author validation for non-store metadata and a missing ESLint v9 config migration.
+- `npm run lint` runs contributor-facing ESLint + Prettier checks.
+- `npm run lint:raycast` runs Raycast CLI validation, which still expects `package.json.author` to be a real Raycast Store handle.

@@ -1,0 +1,467 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "github-focus",
+  "title": "GH Focus",
+  "description": "Configurable GitHub triage for menu bar and browser views.",
+  "icon": "icon.png",
+  "author": "gh-focus",
+  "license": "MIT",
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "preferences": [
+    {
+      "name": "workOwner",
+      "type": "textfield",
+      "required": true,
+      "title": "Work account GitHub owner",
+      "description": "GitHub org or user to pull into this account. Examples: acme-inc, octocat."
+    },
+    {
+      "name": "workLabel",
+      "type": "textfield",
+      "required": true,
+      "title": "Work account label",
+      "description": "Short name shown for the Work account in both commands.",
+      "default": "Work"
+    },
+    {
+      "name": "workMode",
+      "type": "dropdown",
+      "required": true,
+      "title": "Why a work issue should appear",
+      "description": "Pick the GitHub relationship that decides which work issues are included.",
+      "default": "assignee",
+      "data": [
+        {
+          "title": "Assigned to me",
+          "value": "assignee"
+        },
+        {
+          "title": "Created by me",
+          "value": "author"
+        },
+        {
+          "title": "Involves me",
+          "value": "involves"
+        },
+        {
+          "title": "Mentions me",
+          "value": "mentions"
+        },
+        {
+          "title": "I commented",
+          "value": "commenter"
+        },
+        {
+          "title": "All open issues",
+          "value": "all"
+        }
+      ]
+    },
+    {
+      "name": "workUser",
+      "type": "textfield",
+      "required": true,
+      "title": "Work GitHub user for that rule",
+      "description": "Usually @me. Only change this if the Work account should track someone else.",
+      "default": "@me"
+    },
+    {
+      "name": "showWorkSection",
+      "type": "checkbox",
+      "required": false,
+      "title": "Show the Work account",
+      "label": "Include the Work account in the menu bar and browser",
+      "description": "Turn this on after you set a GitHub owner for this account.",
+      "default": false
+    },
+    {
+      "name": "personalOwner",
+      "type": "textfield",
+      "required": true,
+      "title": "Personal account GitHub owner",
+      "description": "GitHub org or user to pull into this account. Examples: acme-labs, octocat."
+    },
+    {
+      "name": "personalLabel",
+      "type": "textfield",
+      "required": true,
+      "title": "Personal account label",
+      "description": "Short name shown for the Personal account in both commands.",
+      "default": "Personal"
+    },
+    {
+      "name": "personalMode",
+      "type": "dropdown",
+      "required": true,
+      "title": "Why a personal issue should appear",
+      "description": "Pick the GitHub relationship that decides which personal issues are included.",
+      "default": "author",
+      "data": [
+        {
+          "title": "Created by me",
+          "value": "author"
+        },
+        {
+          "title": "Assigned to me",
+          "value": "assignee"
+        },
+        {
+          "title": "Involves me",
+          "value": "involves"
+        },
+        {
+          "title": "Mentions me",
+          "value": "mentions"
+        },
+        {
+          "title": "I commented",
+          "value": "commenter"
+        },
+        {
+          "title": "All open issues",
+          "value": "all"
+        }
+      ]
+    },
+    {
+      "name": "personalUser",
+      "type": "textfield",
+      "required": true,
+      "title": "Personal GitHub user for that rule",
+      "description": "Usually @me. Only change this if the Personal account should track someone else.",
+      "default": "@me"
+    },
+    {
+      "name": "showPersonalSection",
+      "type": "checkbox",
+      "required": false,
+      "title": "Show the Personal account",
+      "label": "Include the Personal account in the menu bar and browser",
+      "description": "Turn this on after you set a GitHub owner for this account.",
+      "default": false
+    },
+    {
+      "name": "showNeedsAttention",
+      "type": "checkbox",
+      "required": false,
+      "title": "Show Needs Attention",
+      "label": "Create a top-level Needs Attention section",
+      "description": "Shows stale issues before the account sections.",
+      "default": true
+    },
+    {
+      "name": "splitNeedsAttentionByAccount",
+      "type": "checkbox",
+      "required": false,
+      "title": "Split Needs Attention by account",
+      "label": "Separate Work and Personal stale issues",
+      "description": "Makes the attention section easier to scan when both accounts are enabled.",
+      "default": true
+    },
+    {
+      "name": "staleDays",
+      "type": "dropdown",
+      "required": true,
+      "title": "When an issue becomes stale",
+      "description": "Issues older than this are treated as Needs Attention.",
+      "default": "7",
+      "data": [
+        {
+          "title": "1 day",
+          "value": "1"
+        },
+        {
+          "title": "3 days",
+          "value": "3"
+        },
+        {
+          "title": "5 days",
+          "value": "5"
+        },
+        {
+          "title": "7 days",
+          "value": "7"
+        },
+        {
+          "title": "10 days",
+          "value": "10"
+        },
+        {
+          "title": "14 days",
+          "value": "14"
+        },
+        {
+          "title": "21 days",
+          "value": "21"
+        },
+        {
+          "title": "30 days",
+          "value": "30"
+        }
+      ]
+    },
+    {
+      "name": "maxStaleItems",
+      "type": "dropdown",
+      "required": true,
+      "title": "Needs Attention issues to show",
+      "description": "Limits how many stale issues the menu bar shows before linking out.",
+      "default": "8",
+      "data": [
+        {
+          "title": "3 issues",
+          "value": "3"
+        },
+        {
+          "title": "5 issues",
+          "value": "5"
+        },
+        {
+          "title": "8 issues",
+          "value": "8"
+        },
+        {
+          "title": "10 issues",
+          "value": "10"
+        },
+        {
+          "title": "15 issues",
+          "value": "15"
+        },
+        {
+          "title": "20 issues",
+          "value": "20"
+        }
+      ]
+    },
+    {
+      "name": "repoSortMode",
+      "type": "dropdown",
+      "required": true,
+      "title": "How repos should be ordered",
+      "description": "Pinned repos always stay first. This controls the order after that.",
+      "default": "pinned-count-recent",
+      "data": [
+        {
+          "title": "Pinned first, then most issues, then most recent",
+          "value": "pinned-count-recent"
+        },
+        {
+          "title": "Pinned first, then most recent activity",
+          "value": "pinned-recent"
+        },
+        {
+          "title": "Pinned first, then alphabetically",
+          "value": "pinned-name"
+        },
+        {
+          "title": "Most recent activity only",
+          "value": "recent"
+        },
+        {
+          "title": "Alphabetical only",
+          "value": "name"
+        }
+      ]
+    },
+    {
+      "name": "pinRepos",
+      "type": "textfield",
+      "required": false,
+      "title": "Pinned repos that stay at the top",
+      "description": "Comma or newline separated owner/repo or repo names. Pinned repos sort first in both commands."
+    },
+    {
+      "name": "hideRepos",
+      "type": "textfield",
+      "required": false,
+      "title": "Repos to hide everywhere",
+      "description": "Comma or newline separated owner/repo or repo names. Hidden repos disappear from both commands."
+    },
+    {
+      "name": "ghPath",
+      "type": "textfield",
+      "required": false,
+      "title": "Explicit path to the GitHub CLI",
+      "description": "Only use this if Raycast cannot find gh automatically. Example: /opt/homebrew/bin/gh."
+    }
+  ],
+  "commands": [
+    {
+      "name": "github-focus",
+      "title": "GH Focus",
+      "subtitle": "Menu bar: scan and jump",
+      "description": "Fast menu bar view for scanning counts, stale issues, and repo groups.",
+      "mode": "menu-bar",
+      "preferences": [
+        {
+          "name": "menuBarTitleMode",
+          "type": "dropdown",
+          "required": true,
+          "title": "What the menu bar title should show",
+          "description": "Choose the short count format shown in the actual menu bar.",
+          "default": "split",
+          "data": [
+            {
+              "title": "Work / Personal counts",
+              "value": "split"
+            },
+            {
+              "title": "W and P short labels",
+              "value": "labeled"
+            },
+            {
+              "title": "Total issue count only",
+              "value": "total"
+            },
+            {
+              "title": "Needs Attention count only",
+              "value": "stale"
+            },
+            {
+              "title": "Work count only",
+              "value": "work"
+            },
+            {
+              "title": "Personal count only",
+              "value": "personal"
+            }
+          ]
+        },
+        {
+          "name": "iconMode",
+          "type": "dropdown",
+          "required": true,
+          "title": "How visual the menu bar should be",
+          "description": "Pick between Raycast icons, emoji labels, or plain text titles.",
+          "default": "icons",
+          "data": [
+            {
+              "title": "Raycast icons",
+              "value": "icons"
+            },
+            {
+              "title": "Emoji labels",
+              "value": "emoji"
+            },
+            {
+              "title": "Plain text only",
+              "value": "minimal"
+            }
+          ]
+        },
+        {
+          "name": "maxItemsPerRepo",
+          "type": "dropdown",
+          "required": true,
+          "title": "Issue rows to show per repo menu",
+          "description": "Limits how many issue rows each repo submenu shows before an Open Repository Issues link.",
+          "default": "5",
+          "data": [
+            {
+              "title": "3 issues",
+              "value": "3"
+            },
+            {
+              "title": "5 issues",
+              "value": "5"
+            },
+            {
+              "title": "8 issues",
+              "value": "8"
+            },
+            {
+              "title": "10 issues",
+              "value": "10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "github-focus-browser",
+      "title": "GH Focus Browser",
+      "subtitle": "Browser: filter and inspect",
+      "description": "Full browser for filtering, searching, and opening GH Focus issues.",
+      "mode": "view",
+      "preferences": [
+        {
+          "name": "browserDefaultScope",
+          "type": "dropdown",
+          "required": true,
+          "title": "Scope to open first in the browser",
+          "description": "Choose which issue slice the browser command should show on launch. Menu actions can still open the browser focused on a pinned repo.",
+          "default": "all",
+          "data": [
+            {
+              "title": "Work only",
+              "value": "work"
+            },
+            {
+              "title": "Needs Attention first",
+              "value": "stale"
+            },
+            {
+              "title": "All issues",
+              "value": "all"
+            },
+            {
+              "title": "Pinned repos only",
+              "value": "pinned"
+            },
+            {
+              "title": "Personal only",
+              "value": "personal"
+            }
+          ]
+        },
+        {
+          "name": "showAges",
+          "type": "checkbox",
+          "required": false,
+          "title": "Show issue ages",
+          "label": "Show 2h / 4d age badges in issue rows",
+          "description": "Makes it obvious how old each issue is in the menu and browser.",
+          "default": true
+        },
+        {
+          "name": "showReasonInSubtitle",
+          "type": "checkbox",
+          "required": false,
+          "title": "Show why each issue matched",
+          "label": "Show Assigned / Created / Mentioned markers",
+          "description": "Helps explain why an issue was included in the current account feed.",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "github-focus-settings",
+      "title": "GH Focus Settings",
+      "subtitle": "Settings dashboard",
+      "description": "One place to review current settings and jump to the right preference pane.",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.104.11"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "^24.3.1",
+    "@types/react": "^19.1.10",
+    "eslint": "^9.34.0",
+    "prettier": "^3.6.2",
+    "react": "^19.1.1",
+    "typescript": "^5.9.2"
+  },
+  "scripts": {
+    "build": "npx ray build -e dist",
+    "dev": "npx ray develop",
+    "fix-lint": "npx ray lint --fix",
+    "lint": "npx ray lint"
+  }
+}
